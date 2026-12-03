@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Choose Login{% endblock %}
+{% block content %}
+<main class="portal-choice-page">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span class="eyebrow">SIGN IN</span>
+      <h1>Choose your <span>portal.</span></h1>
+      <p>Select the sign-in page that matches your account.</p>
+    </div>
+    <div class="row g-3 justify-content-center mt-2">
+      <div class="col-md-6">
+        <article class="portal-choice-card">
+          <div class="step-icon"><i class="bi bi-person-heart"></i></div>
+          <div><h2>User login</h2><p>Donate food, request food, and manage your community account.</p><a class="btn btn-brand" href="{{ url_for('user_login') }}">Continue as user <i class="bi bi-arrow-right ms-2"></i></a></div>
+        </article>
+      </div>
+      <div class="col-md-6">
+        <article class="portal-choice-card">
+          <div class="step-icon icon-orange"><i class="bi bi-shield-lock"></i></div>
+          <div><h2>Admin login</h2><p>Review donations, manage requests, and coordinate distributions.</p><a class="btn btn-brand" href="{{ url_for('admin_login') }}">Continue as admin <i class="bi bi-arrow-right ms-2"></i></a></div>
+        </article>
+      </div>
+    </div>
+    <p class="auth-switch mt-4">New to the community? <a href="{{ url_for('register') }}">Create a user account</a></p>
+  </div>
+</main>
+{% endblock %}

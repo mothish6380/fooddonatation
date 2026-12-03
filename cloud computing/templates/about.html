@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}About our mission{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">OUR WHY</span><h1>Food brings us <span>together.</span></h1><p>Building a kinder food system, one shared meal at a time.</p></div></section>
+<section class="section-space"><div class="container"><div class="row align-items-center g-5">
+  <div class="col-lg-6"><div class="about-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="A table filled with fresh, nourishing food"><div class="photo-note"><i class="bi bi-heart-fill"></i><span>Good food is meant<br>to be shared.</span></div></div></div>
+  <div class="col-lg-6"><span class="eyebrow">A SIMPLE IDEA, A SHARED PURPOSE</span><h2 class="display-heading">Less waste.<br><span>More nourishment.</span></h2><p class="lead-copy">Every day, perfectly good food goes uneaten while families in our own neighborhoods could use a little support. Share a Meal helps close that gap.</p><p class="body-copy">Our community platform gives donors a simple way to share surplus food and gives people a dignified way to find and request it. Every donation is reviewed, every request is tracked, and every successful distribution brings us closer to a community where no good food goes to waste.</p><a class="btn btn-brand mt-3" href="{{ url_for('register') }}">Be part of the change <i class="bi bi-arrow-right ms-2"></i></a></div>
+</div></div></section>
+<section class="values-section section-space"><div class="container"><div class="section-heading text-center"><span class="eyebrow">WHAT GUIDES US</span><h2>Community, with <span>care.</span></h2></div><div class="row g-4 mt-3">
+  <div class="col-md-4"><div class="value-card"><i class="bi bi-recycle"></i><h3>Respect every resource</h3><p>We help useful food find a home instead of going to waste.</p></div></div><div class="col-md-4"><div class="value-card"><i class="bi bi-people"></i><h3>Neighbors first</h3><p>We believe local communities are strongest when everyone can contribute.</p></div></div><div class="col-md-4"><div class="value-card"><i class="bi bi-shield-check"></i><h3>Share with dignity</h3><p>Clear information and thoughtful coordination make every exchange count.</p></div></div>
+</div></div></section>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Donor dashboard{% endblock %}
+{% block content %}
+<div class="portal-layout container donor-dashboard-layout">
+  {% include "sidebar.html" %}
+  <main class="portal-main donor-dashboard-main">
+    <header class="donor-dashboard-header">
+      <div>
+        <span class="eyebrow">YOUR COMMUNITY WORKSPACE</span>
+        <h1>Welcome, {{ current_user_name.split(' ')[0] }}!</h1>
+        <p>Your contribution helps good food reach people who need it.</p>
+      </div>
+      <div class="admin-profile-chip donor-profile-chip"><span><i class="bi bi-person-fill"></i></span>{{ current_user_name }}</div>
+    </header>
+
+    <section class="donor-metrics" aria-label="Your community impact">
+      <div class="row g-3">
+        <div class="col-6 col-xl-3"><article class="donor-metric-card donor-blue"><span><i class="bi bi-basket2-heart-fill"></i></span><div><small>Total food donations</small><strong>{{ summary.donations }}</strong></div></article></div>
+        <div class="col-6 col-xl-3"><article class="donor-metric-card donor-orange"><span><i class="bi bi-hourglass-split"></i></span><div><small>Pending donations</small><strong>{{ summary.pending_donations }}</strong></div></article></div>
+        <div class="col-6 col-xl-3"><article class="donor-metric-card donor-green"><span><i class="bi bi-check-circle-fill"></i></span><div><small>Approved donations</small><strong>{{ summary.approved_donations }}</strong></div></article></div>
+        <div class="col-6 col-xl-3"><article class="donor-metric-card donor-purple"><span><i class="bi bi-inbox-fill"></i></span><div><small>Total food requests</small><strong>{{ summary.requests }}</strong></div></article></div>
+      </div>
+    </section>
+
+    <div class="row g-3 donor-action-grid">
+      <div class="col-lg-6">
+        <section class="donor-action-card">
+          <div class="donor-panel-heading"><span><i class="bi bi-cloud-arrow-up-fill"></i></span><h2>Upload food details</h2></div>
+          <p>Share surplus food by adding a description, photo, pickup location, and availability.</p>
+          <div class="donor-action-visual upload-visual"><i class="bi bi-basket2-fill"></i><span>Food photo</span><i class="bi bi-geo-alt-fill"></i><span>Pickup location</span></div>
+          <a class="btn btn-donor-primary" href="{{ url_for('donate') }}">Upload food details <i class="bi bi-arrow-right ms-2"></i></a>
+        </section>
+      </div>
+      <div class="col-lg-6">
+        <section class="donor-action-card">
+          <div class="donor-panel-heading"><span><i class="bi bi-box2-heart-fill"></i></span><h2>Find shared food</h2></div>
+          <p>Browse approved food listings and request an amount that works for you.</p>
+          <div class="donor-action-visual browse-visual"><i class="bi bi-basket2"></i><span>Browse food near your community</span></div>
+          <a class="btn btn-donor-outline" href="{{ url_for('available_food') }}">Browse available food <i class="bi bi-arrow-right ms-2"></i></a>
+        </section>
+      </div>
+    </div>
+
+    <div class="row g-3 donor-activity-grid">
+      <div class="col-lg-6">
+        <section class="donor-panel">
+          <div class="donor-panel-heading"><span><i class="bi bi-heart-fill"></i></span><h2>My donations</h2><a href="{{ url_for('my_donations') }}">View all <i class="bi bi-arrow-right"></i></a></div>
+          {% for item in donations %}
+            <div class="donor-list-row">
+              {% if item.image_filename %}<img src="{{ url_for('uploaded_file', filename=item.image_filename) }}" alt="Photo of {{ item.food_name }}">
+              {% else %}<span class="donor-row-icon"><i class="bi bi-basket2"></i></span>{% endif %}
+              <div><strong>{{ item.food_name }}</strong><small>{{ "{:g}".format(item.quantity) }} {{ item.unit }} · {{ item.pickup_location }}</small></div>
+              <span class="status-pill status-{{ item.status|lower }}">{{ item.status }}</span>
+            </div>
+          {% else %}
+            <div class="donor-empty"><i class="bi bi-basket2-heart"></i><p>You haven't shared food yet.</p><a href="{{ url_for('donate') }}">Add your first donation</a></div>
+          {% endfor %}
+        </section>
+      </div>
+
+      <div class="col-lg-6">
+        <section class="donor-panel">
+          <div class="donor-panel-heading"><span><i class="bi bi-inbox-fill"></i></span><h2>My collection requests</h2><span class="donor-count-badge">{{ summary.collections }} received</span></div>
+          {% for item in collection_requests %}
+            <div class="donor-list-row">
+              <span class="donor-row-icon"><i class="bi bi-person-heart"></i></span>
+              <div><strong>{{ item.food_name }} · {{ item.full_name }}</strong><small>{{ "{:g}".format(item.quantity) }} {{ item.unit }} · {{ item.created_at[:10] }}</small></div>
+              <span class="status-pill status-{{ (item.distribution_status or item.status)|lower }}">{{ item.distribution_status or item.status }}</span>
+            </div>
+          {% else %}
+            <div class="donor-empty"><i class="bi bi-inbox"></i><p>Requests for your donations will appear here.</p><a href="{{ url_for('my_donations') }}">Check donation status</a></div>
+          {% endfor %}
+          <p class="donor-panel-note">Our admin team reviews requests and coordinates delivery.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="donor-panel donor-requests-panel">
+      <div class="donor-panel-heading"><span><i class="bi bi-clipboard2-check-fill"></i></span><h2>Food I've requested</h2><a href="{{ url_for('my_requests') }}">View all <i class="bi bi-arrow-right"></i></a></div>
+      {% for item in requests %}
+        <div class="donor-list-row">
+          <span class="donor-row-icon"><i class="bi bi-basket2"></i></span>
+          <div><strong>{{ item.food_name }}</strong><small>{{ "{:g}".format(item.quantity) }} requested · {{ item.created_at[:10] }}</small></div>
+          <span class="status-pill status-{{ item.status|lower }}">{{ item.status }}</span>
+        </div>
+      {% else %}
+        <div class="donor-empty"><i class="bi bi-box2-heart"></i><p>You haven't requested food yet.</p><a href="{{ url_for('available_food') }}">Browse shared food</a></div>
+      {% endfor %}
+    </section>
+  </main>
+</div>
+{% endblock %}

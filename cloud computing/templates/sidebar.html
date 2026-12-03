@@ -1,0 +1,30 @@
+<aside class="portal-sidebar">
+  {% if session.get('role') == 'admin' %}
+    <a class="sidebar-brand" href="{{ url_for('admin_dashboard') }}"><span class="brand-mark"><i class="bi bi-heart-fill"></i></span><span>Share<span class="brand-accent">aMeal</span><small>Donate · Share · Care</small></span></a>
+  {% elif request.endpoint == 'user_dashboard' %}
+    <a class="sidebar-brand" href="{{ url_for('user_dashboard') }}"><span class="brand-mark"><i class="bi bi-heart-fill"></i></span><span>Share<span class="brand-accent">aMeal</span><small>Donate · Share · Care</small></span></a>
+  {% endif %}
+  <div class="sidebar-label">{% if session.get('role') == 'admin' %}ADMIN WORKSPACE{% else %}YOUR WORKSPACE{% endif %}</div>
+  {% if session.get('role') == 'admin' %}
+    <a class="side-link{% if request.endpoint == 'admin_dashboard' %} active{% endif %}" href="{{ url_for('admin_dashboard') }}"><i class="bi bi-grid-1x2"></i> Admin Dashboard</a>
+    <a class="side-link" href="{{ url_for('admin_users') }}"><i class="bi bi-people"></i> Manage users</a>
+    <a class="side-link" href="{{ url_for('admin_donations') }}"><i class="bi bi-basket2"></i> Food donations</a>
+    <a class="side-link" href="{{ url_for('admin_requests') }}"><i class="bi bi-inbox"></i> Food requests</a>
+    <a class="side-link" href="{{ url_for('admin_distributions') }}"><i class="bi bi-truck"></i> Distributions</a>
+    <a class="side-link" href="{{ url_for('admin_notifications') }}"><i class="bi bi-bell"></i> Notifications</a>
+    <a class="side-link" href="{{ url_for('admin_reports') }}"><i class="bi bi-bar-chart"></i> Reports</a>
+  {% else %}
+    <a class="side-link{% if request.endpoint == 'user_dashboard' %} active{% endif %}" href="{{ url_for('user_dashboard') }}"><i class="bi bi-grid-1x2"></i> Home</a>
+    <a class="side-link" href="{{ url_for('donate') }}"><i class="bi bi-heart"></i> Donate Food</a>
+    <a class="side-link" href="{{ url_for('request_food') }}"><i class="bi bi-box2-heart"></i> Request Food</a>
+    <a class="side-link" href="{{ url_for('my_donations') }}"><i class="bi bi-journal-check"></i> My Donations</a>
+    <a class="side-link" href="{{ url_for('my_requests') }}"><i class="bi bi-clipboard2-check"></i> My Food Requests</a>
+    <a class="side-link{% if request.endpoint == 'track_status' %} active{% endif %}" href="{{ url_for('track_status') }}"><i class="bi bi-activity"></i> Track Status</a>
+    <a class="side-link" href="{{ url_for('user_notifications') }}"><i class="bi bi-bell"></i> Notifications</a>
+    <a class="side-link" href="{{ url_for('profile') }}"><i class="bi bi-person"></i> My Profile</a>
+  {% endif %}
+  <div class="sidebar-bottom">
+    <div class="sidebar-help"><i class="bi bi-chat-heart"></i><strong>Here for each other</strong><span>Every small act makes a difference.</span></div>
+    <a class="side-link side-logout" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-left"></i> Log out</a>
+  </div>
+</aside>

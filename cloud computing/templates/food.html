@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Available food{% endblock %}
+{% block content %}
+<section class="page-hero food-page-hero"><div class="container"><span class="eyebrow">SHARED WITH CARE</span><h1>Good food, <span>near you.</span></h1><p>Browse food generously shared by people in your community.</p><div class="food-count"><i class="bi bi-basket2"></i> {{ foods|length }} food {{ 'listing' if foods|length == 1 else 'listings' }} available</div></div></section>
+<section class="section-space food-preview"><div class="container"><div class="row g-4">
+{% for food in foods %}
+  <div class="col-md-6 col-lg-4"><article class="food-card food-card-tall">
+    {% if food.image_filename %}<img src="{{ url_for('uploaded_file', filename=food.image_filename) }}" alt="{{ food.food_name }}">
+    {% else %}<div class="food-card-art food-art-{{ loop.index }}"><i class="bi bi-{{ 'cup-hot' if food.category == 'Cooked Meals' else 'apple' if food.category == 'Fruits' else 'basket2' }}"></i></div>{% endif %}
+    <div class="food-card-body"><div class="d-flex justify-content-between align-items-center"><span class="food-category">{{ food.category }}</span><span class="available-tag"><i class="bi bi-check-circle-fill"></i> Available</span></div><h3>{{ food.food_name }}</h3><p class="food-description">{{ food.description }}</p><div class="food-meta"><span><i class="bi bi-geo-alt"></i>{{ food.pickup_location }}</span><span><i class="bi bi-calendar3"></i>{{ food.available_date }} · {{ food.available_time }}</span></div><div class="food-card-foot"><span><strong>{{ "{:g}".format(food.remaining_quantity) }}</strong> {{ food.unit }} left</span>{% if session.get('role') == 'user' %}<a href="{{ url_for('request_food') }}">Request food <i class="bi bi-arrow-right"></i></a>{% else %}<a href="{{ url_for('user_login') }}">Sign in to request <i class="bi bi-arrow-right"></i></a>{% endif %}</div></div>
+  </article></div>
+{% else %}<div class="col-12"><div class="empty-state"><i class="bi bi-basket"></i><h3>Nothing listed just yet</h3><p>Check back soon, or help us get started by sharing food.</p><a class="btn btn-brand mt-2" href="{{ url_for('register') }}">Join and donate food</a></div></div>{% endfor %}
+</div></div></section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Request food{% endblock %}
+{% block content %}
+<div class="portal-layout container">{% include "sidebar.html" %}
+  <main class="portal-main"><div class="page-title-row"><div><span class="eyebrow">WE'RE HERE FOR EACH OTHER</span><h1>Request food.</h1><p>Choose what's available and tell us how much you need.</p></div></div>
+  {% if foods %}
+  <form method="post" class="form-card wide-form needs-validation" novalidate>
+    <div class="form-section-title"><span>01</span><div><h2>Request details</h2><p>Your account details are filled in automatically.</p></div></div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6"><label class="form-label" for="requester_name">User name</label><input class="form-control" id="requester_name" value="{{ profile.full_name }}" readonly></div>
+      <div class="col-md-6"><label class="form-label" for="contact_number">Mobile number</label><input class="form-control" id="contact_number" value="{{ profile.mobile }}" readonly></div>
+    </div>
+    <div class="mb-3"><label class="form-label" for="donation_id">Food type required</label><select class="form-select" id="donation_id" name="donation_id" required><option value="" selected disabled>Select an available listing</option>{% for food in foods %}<option value="{{ food.id }}" data-remaining="{{ food.remaining_quantity }}" data-unit="{{ food.unit }}">{{ food.category }} — {{ food.food_name }} · {{ "{:g}".format(food.remaining_quantity) }} {{ food.unit }} left · {{ food.pickup_location }}</option>{% endfor %}</select><div id="quantity-help" class="form-text">Choose a listing to see the available quantity.</div></div>
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label" for="quantity">Required quantity</label><input class="form-control" id="quantity" name="quantity" type="number" min="0.1" max="100000" step="0.1" placeholder="How much do you need?" required></div>
+      <div class="col-md-6"><label class="form-label" for="people_count">Number of people</label><input class="form-control" id="people_count" name="people_count" type="number" min="1" max="10000" step="1" placeholder="How many people?" required></div>
+      <div class="col-md-6"><label class="form-label" for="required_date">Required date</label><input class="form-control" id="required_date" name="required_date" type="date" min="{{ today }}" required></div>
+      <div class="col-12"><label class="form-label" for="delivery_address">Delivery location</label><textarea class="form-control" id="delivery_address" name="delivery_address" rows="2" required>{{ profile.address }}</textarea></div>
+      <div class="col-12"><label class="form-label" for="description">Reason for request</label><textarea class="form-control" id="description" name="description" rows="3" placeholder="Tell us briefly why you need this food." required></textarea></div>
+    </div>
+    <div class="form-note mt-4"><i class="bi bi-info-circle"></i><span>Requests are subject to availability and reviewed in order. We'll send you an update when there's news.</span></div>
+    <div class="d-flex justify-content-end gap-2 mt-4"><a class="btn btn-light-outline" href="{{ url_for('available_food') }}">Cancel</a><button class="btn btn-brand" type="submit">Submit food request <i class="bi bi-arrow-right ms-2"></i></button></div>
+  </form>
+  {% else %}<div class="empty-state"><i class="bi bi-basket"></i><h3>No food available right now</h3><p>We don't have any approved food listings at this moment. Please check back soon.</p><a class="btn btn-soft mt-2" href="{{ url_for('available_food') }}">Browse available food</a></div>{% endif %}
+  </main>
+</div>
+{% endblock %}

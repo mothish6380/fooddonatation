@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Reports and impact{% endblock %}
+{% block content %}
+<div class="portal-layout container">{% include "sidebar.html" %}<main class="portal-main">
+  <div class="page-title-row"><div><span class="eyebrow">MEASURING WHAT MATTERS</span><h1>Reports &amp; impact.</h1><p>A snapshot of the community's food-sharing activity.</p></div><button class="btn btn-light-outline" onclick="window.print()"><i class="bi bi-printer me-2"></i>Print report</button></div>
+  <div class="row g-3 stats-grid report-stat-row"><div class="col-md-4"><div class="stat-card"><span class="stat-icon stat-green"><i class="bi bi-basket2-heart"></i></span><span class="stat-label">Donations submitted</span><strong>{{ totals.donations }}</strong><small>all time</small></div></div><div class="col-md-4"><div class="stat-card"><span class="stat-icon stat-orange"><i class="bi bi-inbox"></i></span><span class="stat-label">Requests received</span><strong>{{ totals.requests }}</strong><small>all time</small></div></div><div class="col-md-4"><div class="stat-card"><span class="stat-icon stat-blue"><i class="bi bi-truck"></i></span><span class="stat-label">Distributions completed</span><strong>{{ totals.completed }}</strong><small>successfully delivered</small></div></div></div>
+  <div class="row g-4 mt-1"><div class="col-lg-6"><section class="panel-card chart-card"><div class="panel-heading"><div><h2>Daily requests</h2><p>Activity over the last 7 days</p></div></div><div class="chart-wrap"><canvas id="dailyChart" aria-label="Daily food requests chart"></canvas></div></section></div><div class="col-lg-6"><section class="panel-card chart-card"><div class="panel-heading"><div><h2>Monthly requests</h2><p>Requests by month</p></div></div><div class="chart-wrap"><canvas id="monthlyChart" aria-label="Monthly food requests chart"></canvas></div></section></div></div>
+</main></div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const dailyLabels = {{ daily|map(attribute='period')|list|tojson }};
+  const dailyValues = {{ daily|map(attribute='count')|list|tojson }};
+  const monthlyLabels = {{ monthly|map(attribute='period')|list|tojson }};
+  const monthlyValues = {{ monthly|map(attribute='count')|list|tojson }};
+  if (window.Chart) {
+    const options = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#edf1ee' } }, x: { grid: { display: false } } } };
+    [['dailyChart', dailyLabels, dailyValues, '#287c58'], ['monthlyChart', monthlyLabels, monthlyValues, '#f0a04b']].forEach(([id, labels, values, color]) => {
+      const canvas = document.getElementById(id);
+      if (canvas) new Chart(canvas, { type: 'bar', data: { labels, datasets: [{ data: values, backgroundColor: color, borderRadius: 7, maxBarThickness: 34 }] }, options });
+    });
+  }
+</script>
+{% endblock %}

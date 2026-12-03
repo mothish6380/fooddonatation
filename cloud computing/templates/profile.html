@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Your profile{% endblock %}
+{% block content %}
+<div class="portal-layout container">{% include "sidebar.html" %}<main class="portal-main"><div class="page-title-row"><div><span class="eyebrow">YOUR DETAILS</span><h1>Your profile.</h1><p>Keep your contact details up to date.</p></div></div>
+<form method="post" class="form-card wide-form"><div class="row g-3">
+  <div class="col-md-6"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name" value="{{ user.full_name }}" required></div>
+  <div class="col-md-6"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" value="{{ user.email }}" required></div>
+  <div class="col-md-6"><label class="form-label" for="mobile">Mobile number</label><input class="form-control" id="mobile" name="mobile" type="tel" value="{{ user.mobile }}" required></div>
+  <div class="col-md-6"><label class="form-label" for="district">District</label><input class="form-control" id="district" name="district" value="{{ user.district }}" required></div>
+  <div class="col-12"><label class="form-label" for="address">Address</label><textarea class="form-control" id="address" name="address" rows="3" required>{{ user.address }}</textarea></div>
+</div><div class="d-flex justify-content-end mt-4"><button class="btn btn-brand" type="submit">Save changes <i class="bi bi-check2 ms-2"></i></button></div></form>
+</main></div>
+{% endblock %}

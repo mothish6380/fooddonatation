@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Donate food{% endblock %}
+{% block content %}
+<div class="portal-layout container">{% include "sidebar.html" %}
+  <main class="portal-main">
+    <div class="page-title-row"><div><span class="eyebrow">MAKE A DIFFERENCE</span><h1>Share good food.</h1><p>Your extra could be just what a neighbor needs.</p></div></div>
+    <form method="post" enctype="multipart/form-data" class="form-card wide-form needs-validation" novalidate>
+      <div class="form-section-title"><span>01</span><div><h2>Food details</h2><p>Tell us a little about what you'd like to share.</p></div></div>
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label" for="donor_name">Donor name</label><input class="form-control" id="donor_name" value="{{ profile.full_name }}" readonly></div>
+        <div class="col-md-6"><label class="form-label" for="donor_mobile">Mobile number</label><input class="form-control" id="donor_mobile" value="{{ profile.mobile }}" readonly></div>
+        <div class="col-md-6"><label class="form-label" for="food_name">Food name</label><input class="form-control" id="food_name" name="food_name" placeholder="e.g. Fresh vegetable meal boxes" required></div>
+        <div class="col-md-6"><label class="form-label" for="category">Food type</label><select class="form-select" id="category" name="category" required><option value="" selected disabled>Choose a food type</option><option>Cooked Food</option><option>Raw Food</option><option>Vegetables</option><option>Fruits</option><option>Packed Food</option><option>Cooked Meals</option><option>Grains &amp; Staples</option><option>Dairy</option><option>Other</option></select></div>
+        <div class="col-md-6"><label class="form-label" for="quantity">Food quantity</label><div class="input-group"><input class="form-control" id="quantity" name="quantity" type="number" min="0.1" max="100000" step="0.1" placeholder="e.g. 20" required><select class="form-select unit-select" name="unit" aria-label="Quantity unit"><option>kg</option><option>litres</option><option>meals</option><option>servings</option><option>packs</option><option>items</option></select></div></div>
+        <div class="col-md-6"><label class="form-label" for="image">Food image <span class="optional-label">optional · max 5 MB</span></label><input class="form-control" id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"></div>
+        <div class="col-12"><label class="form-label" for="description">Description</label><textarea class="form-control" id="description" name="description" rows="3" placeholder="Ingredients, preparation time, storage notes..." required></textarea></div>
+      </div>
+      <div class="form-section-title mt-5"><span>02</span><div><h2>Pickup details</h2><p>Help us make a safe and easy handoff.</p></div></div>
+      <div class="row g-3">
+        <div class="col-12"><label class="form-label" for="pickup_location">Food location</label><input class="form-control" id="pickup_location" name="pickup_location" placeholder="Street address or easy-to-find landmark" required></div>
+        <div class="col-12"><span class="form-label d-block">GPS location <span class="optional-label">optional</span></span><input id="gps_latitude" name="gps_latitude" type="hidden"><input id="gps_longitude" name="gps_longitude" type="hidden"><button class="btn btn-light-outline btn-sm" id="capture-gps" type="button"><i class="bi bi-geo-alt me-1"></i>Use my current location</button><span class="form-text ms-2" id="location-status" aria-live="polite"></span></div>
+        <div class="col-md-6"><label class="form-label" for="available_date">Available date</label><input class="form-control" id="available_date" name="available_date" type="date" min="{{ today }}" required></div>
+        <div class="col-md-6"><label class="form-label" for="available_time">Available time</label><input class="form-control" id="available_time" name="available_time" type="time" required></div>
+      </div>
+      <div class="form-note mt-4"><i class="bi bi-shield-check"></i><span>All food donations are reviewed by our team before being listed.</span></div>
+      <div class="d-flex flex-wrap justify-content-end gap-2 mt-4"><a class="btn btn-light-outline" href="{{ url_for('user_dashboard') }}">Cancel</a><button class="btn btn-brand" type="submit">Submit donation <i class="bi bi-arrow-right ms-2"></i></button></div>
+    </form>
+  </main>
+</div>
+{% endblock %}

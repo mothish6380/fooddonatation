@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'register' %}Join the community{% elif mode == 'admin' %}Admin sign in{% else %}User sign in{% endif %}{% endblock %}
+{% block content %}
+<main class="auth-page"><div class="container"><div class="auth-layout {% if mode == 'register' %}auth-register{% endif %}">
+  <div class="auth-aside">
+    <span class="eyebrow eyebrow-light">{% if mode == 'admin' %}ADMIN PORTAL{% elif mode == 'register' %}A SEAT AT THE TABLE{% else %}USER PORTAL{% endif %}</span>
+    <h1>{% if mode == 'register' %}A little good<br>starts <em>with you.</em>{% elif mode == 'admin' %}Behind every<br>shared meal.{% else %}Welcome back<br>to your <em>community.</em>{% endif %}</h1>
+    <p>{% if mode == 'admin' %}Sign in to review donations, coordinate requests, and keep our community moving.{% else %}Good food, shared with care. Join neighbors who believe a full table is something worth working toward.{% endif %}</p>
+    <div class="auth-aside-foot"><i class="bi bi-heart-fill"></i><span>Food for all, hope for everyone</span></div>
+  </div>
+  <div class="auth-card">
+    {% if mode == 'register' %}
+      <h2>Join the community</h2><p class="form-subtitle">Create your free account to share or request food.</p>
+      <form method="post" class="needs-validation" novalidate>
+        <label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name" value="{{ values.get('full_name', '') }}" autocomplete="name" required>
+        <label class="form-label mt-3" for="email">Email address</label><input class="form-control" id="email" name="email" value="{{ values.get('email', '') }}" type="email" autocomplete="email" required>
+        <label class="form-label mt-3" for="mobile">Mobile number</label><input class="form-control" id="mobile" name="mobile" value="{{ values.get('mobile', '') }}" type="tel" autocomplete="tel" required>
+        <label class="form-label mt-3" for="address">Address</label><input class="form-control" id="address" name="address" value="{{ values.get('address', '') }}" autocomplete="street-address" required>
+        <label class="form-label mt-3" for="district">District</label><input class="form-control" id="district" name="district" value="{{ values.get('district', '') }}" required>
+        <div class="row"><div class="col-sm-6"><label class="form-label mt-3" for="password">Password</label><input class="form-control" id="password" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div class="col-sm-6"><label class="form-label mt-3" for="confirm_password">Confirm password</label><input class="form-control" id="confirm_password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" required></div></div>
+        <button class="btn btn-brand w-100 mt-4" type="submit">Create my account <i class="bi bi-arrow-right ms-2"></i></button>
+      </form><p class="auth-switch">Already part of the community? <a href="{{ url_for('user_login') }}">Sign in</a></p>
+    {% elif mode == 'admin' %}
+      <span class="auth-icon"><i class="bi bi-shield-lock"></i></span><h2>Admin sign in</h2><p class="form-subtitle">Sign in to your administration workspace.</p>
+      <form method="post"><label class="form-label" for="username">Username</label><input class="form-control mb-3" id="username" name="username" autocomplete="username" required>
+        <label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="btn btn-brand w-100 mt-4" type="submit">Open admin portal <i class="bi bi-arrow-right ms-2"></i></button></form>
+      <div class="demo-hint"><i class="bi bi-info-circle"></i><span>Demo account: <strong>admin</strong> / <strong>Admin@123</strong></span></div>
+      <p class="auth-switch">Looking for the community account? <a href="{{ url_for('user_login') }}">User login</a></p>
+    {% else %}
+      <span class="auth-icon"><i class="bi bi-person-heart"></i></span><h2>User sign in</h2><p class="form-subtitle">Sign in to your community account.</p>
+      <form method="post"><label class="form-label" for="email">Email address</label><input class="form-control mb-3" id="email" name="email" type="email" autocomplete="email" required>
+        <label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="btn btn-brand w-100 mt-4" type="submit">Open user portal <i class="bi bi-arrow-right ms-2"></i></button></form>
+      <div class="demo-hint"><i class="bi bi-info-circle"></i><span>Try the demo: <strong>asha@example.com</strong> / <strong>User@123</strong></span></div>
+      <p class="auth-switch">New around here? <a href="{{ url_for('register') }}">Create an account</a></p>
+      <p class="auth-switch">Are you an administrator? <a href="{{ url_for('admin_login') }}">Admin login</a></p>
+    {% endif %}
+  </div>
+</div></div></main>
+{% endblock %}

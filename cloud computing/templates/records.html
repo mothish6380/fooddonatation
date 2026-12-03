@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My {{ 'donations' if mode == 'donations' else 'food requests' }}{% endblock %}
+{% block content %}
+<div class="portal-layout container">{% include "sidebar.html" %}<main class="portal-main">
+  <div class="page-title-row">
+    <div><span class="eyebrow">YOUR COMMUNITY ACTIVITY</span><h1>My {{ 'donations' if mode == 'donations' else 'food requests' }}.</h1><p>Keep track of everything you've shared and requested.</p></div>
+    {% if mode == 'donations' %}<a class="btn btn-brand" href="{{ url_for('donate') }}"><i class="bi bi-plus-lg me-2"></i>New donation</a>{% else %}<a class="btn btn-brand" href="{{ url_for('request_food') }}">Request food</a>{% endif %}
+  </div>
+  <section class="panel-card">
+    {% if rows %}
+      <div class="table-responsive"><table class="table portal-table align-middle">
+        <thead>
+          {% if mode == 'donations' %}<tr><th>Donation ID</th><th>Food type</th><th>Quantity</th><th>Location</th><th>Registration date</th><th>Status</th></tr>
+          {% else %}<tr><th>Request ID</th><th>Food type</th><th>Quantity</th><th>Request date</th><th>Request status</th><th>Distribution</th></tr>{% endif %}
+        </thead>
+        <tbody>
+          {% for item in rows %}
+            {% if mode == 'donations' %}
+              <tr><td>FD-{{ "%05d"|format(item.id) }}</td><td><strong>{{ item.food_name }}</strong><small>{{ item.category }}</small></td><td>{{ "{:g}".format(item.quantity) }} {{ item.unit }}</td><td>{{ item.pickup_location }}</td><td>{{ item.created_at[:10] }}</td><td><span class="status-pill status-{{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></td></tr>
+            {% else %}
+              <tr><td>FR-{{ "%05d"|format(item.id) }}</td><td><strong>{{ item.food_name }}</strong><small>{{ item.category }}</small></td><td>{{ "{:g}".format(item.quantity) }} {{ item.unit }}</td><td>{{ item.created_at[:10] }}</td><td><span class="status-pill status-{{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></td><td>{% if item.distribution_status %}<span class="status-pill status-{{ item.distribution_status|lower|replace(' ', '-') }}">{{ item.distribution_status }}</span>{% else %}<span class="muted-text">Not scheduled</span>{% endif %}</td></tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table></div>
+    {% else %}
+      <div class="empty-state"><i class="bi bi-{{ 'basket2-heart' if mode == 'donations' else 'clipboard2-heart' }}"></i><h3>No {{ 'donations' if mode == 'donations' else 'food requests' }} yet</h3><p>{% if mode == 'donations' %}Share good food with someone in your community.{% else %}Find available food and send a request when you need it.{% endif %}</p><a class="btn btn-brand mt-2" href="{{ url_for('donate') if mode == 'donations' else url_for('available_food') }}">{{ 'Donate food' if mode == 'donations' else 'Browse food' }}</a></div>
+    {% endif %}
+  </section>
+</main></div>
+{% endblock %}

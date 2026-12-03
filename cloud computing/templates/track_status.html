@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Track status{% endblock %}
+{% block content %}
+<div class="portal-layout container">{% include "sidebar.html" %}<main class="portal-main">
+  <div class="page-title-row"><div><span class="eyebrow">YOUR FOOD JOURNEY</span><h1>Track status.</h1><p>Follow your donations and food requests through each step.</p></div></div>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <section class="panel-card h-100">
+        <div class="panel-heading"><div><h2>Donation status</h2><p>Updates from the donation review and delivery process.</p></div><a href="{{ url_for('my_donations') }}">All donations <i class="bi bi-arrow-right"></i></a></div>
+        {% if donations %}
+          <div class="mini-list">{% for item in donations %}<div class="mini-row"><span class="mini-icon"><i class="bi bi-basket2-heart"></i></span><div class="mini-info"><strong>FD-{{ "%05d"|format(item.id) }} · {{ item.food_name }}</strong><small>{{ item.category }} · {{ item.created_at[:10] }}</small></div><span class="status-pill status-{{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></div>{% endfor %}</div>
+        {% else %}
+          <div class="empty-state compact"><i class="bi bi-basket2-heart"></i><h3>No donations to track</h3><a class="btn btn-brand btn-sm" href="{{ url_for('donate') }}">Donate food</a></div>
+        {% endif %}
+      </section>
+    </div>
+    <div class="col-lg-6">
+      <section class="panel-card h-100">
+        <div class="panel-heading"><div><h2>Food request status</h2><p>See whether a request is pending, ready, or distributed.</p></div><a href="{{ url_for('my_requests') }}">All requests <i class="bi bi-arrow-right"></i></a></div>
+        {% if requests %}
+          <div class="mini-list">{% for item in requests %}<div class="mini-row"><span class="mini-icon"><i class="bi bi-box2-heart"></i></span><div class="mini-info"><strong>FR-{{ "%05d"|format(item.id) }} · {{ item.food_name }}</strong><small>{{ item.created_at[:10] }}</small></div><span class="status-pill status-{{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></div>{% endfor %}</div>
+        {% else %}
+          <div class="empty-state compact"><i class="bi bi-clipboard2-heart"></i><h3>No requests to track</h3><a class="btn btn-soft btn-sm" href="{{ url_for('available_food') }}">Browse food</a></div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</main></div>
+{% endblock %}

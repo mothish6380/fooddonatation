@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="portal-layout container">
+  {% include "sidebar.html" %}
+  <main class="portal-main">
+    <div class="page-title-row">
+      <div>
+        <span class="eyebrow">UPDATES &amp; GOOD NEWS</span>
+        <h1>Notifications.</h1>
+        <p>Important updates about your donations and requests.</p>
+      </div>
+    </div>
+    <section class="panel-card">
+      {% if rows %}
+        <div class="notification-list">
+          {% for item in rows %}
+            <div class="notification-row">
+              <span class="notification-icon"><i class="bi bi-{{ 'check2-circle' if 'approved' in item.message|lower or 'complete' in item.message|lower else 'heart' }}"></i></span>
+              <div>
+                <p>{{ item.message }}</p>
+                <small>{{ item.created_at }}</small>
+                {% if item.image_filename %}
+                  <a href="{{ url_for('uploaded_file', filename=item.image_filename) }}" target="_blank" rel="noopener noreferrer">
+                    <img class="notification-photo" src="{{ url_for('uploaded_file', filename=item.image_filename) }}" alt="Photo showing the food distribution">
+                  </a>
+                {% endif %}
+              </div>
+              {% if not item.is_read %}<span class="notification-dot" aria-label="Unread"></span>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <i class="bi bi-bell"></i>
+          <h3>All caught up</h3>
+          <p>When something changes, you'll find it here.</p>
+        </div>
+      {% endif %}
+    </section>
+  </main>
+</div>
+{% endblock %}

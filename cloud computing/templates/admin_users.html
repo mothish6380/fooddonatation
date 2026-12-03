@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Manage users{% endblock %}
+{% block content %}
+<div class="portal-layout container">{% include "sidebar.html" %}<main class="portal-main">
+  <div class="page-title-row"><div><span class="eyebrow">COMMUNITY DIRECTORY</span><h1>Manage users.</h1><p>{{ rows|length }} registered community members.</p></div></div>
+  <section class="panel-card">{% if rows %}<div class="table-responsive"><table class="table portal-table align-middle"><thead><tr><th>Member</th><th>Contact</th><th>District</th><th>Donations</th><th>Requests</th><th>Joined</th></tr></thead><tbody>{% for item in rows %}<tr><td><strong>{{ item.full_name }}</strong><small>Member #{{ item.id }}</small></td><td><a class="table-email" href="mailto:{{ item.email }}">{{ item.email }}</a><small>{{ item.mobile }}</small></td><td>{{ item.district }}</td><td>{{ item.donation_count }}</td><td>{{ item.request_count }}</td><td>{{ item.created_at[:10] }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><i class="bi bi-people"></i><h3>No registered users yet</h3></div>{% endif %}</section>
+</main></div>
+{% endblock %}

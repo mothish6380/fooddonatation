@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div class="portal-layout container admin-dashboard-layout">
+  {% include "sidebar.html" %}
+  <main class="portal-main admin-dashboard-main">
+    <header class="admin-dashboard-header">
+      <div>
+        <span class="eyebrow">ADMIN WORKSPACE</span>
+        <h1>Welcome, Admin!</h1>
+        <p>Manage, monitor and make an impact.</p>
+      </div>
+      <div class="admin-profile-chip"><span><i class="bi bi-person-fill"></i></span>Admin</div>
+    </header>
+
+    <section class="admin-metrics" aria-label="Community overview">
+      <div class="row g-3">
+        <div class="col-6 col-xl-3"><article class="admin-metric-card metric-blue"><span class="admin-metric-icon"><i class="bi bi-people-fill"></i></span><div><span>Total users</span><strong>{{ "{:,}".format(summary.users) }}</strong></div></article></div>
+        <div class="col-6 col-xl-3"><article class="admin-metric-card metric-green"><span class="admin-metric-icon"><i class="bi bi-heart-fill"></i></span><div><span>Total donors</span><strong>{{ "{:,}".format(summary.donors) }}</strong></div></article></div>
+        <div class="col-6 col-xl-3"><article class="admin-metric-card metric-orange"><span class="admin-metric-icon"><i class="bi bi-basket2-fill"></i></span><div><span>Food donations</span><strong>{{ "{:,}".format(summary.donations) }}</strong></div></article></div>
+        <div class="col-6 col-xl-3"><article class="admin-metric-card metric-purple"><span class="admin-metric-icon"><i class="bi bi-truck"></i></span><div><span>Delivered</span><strong>{{ "{:,}".format(summary.completed) }}</strong></div></article></div>
+      </div>
+    </section>
+
+    <div class="row g-3 admin-feature-grid">
+      <div class="col-lg-6">
+        <section class="admin-feature-card">
+          <div class="admin-feature-heading"><span class="admin-feature-icon"><i class="bi bi-people-fill"></i></span><h2>Manage users</h2></div>
+          <p>View community members and review their donation and request activity.</p>
+          <div class="admin-feature-visual users-visual"><i class="bi bi-person-lines-fill"></i><span><i class="bi bi-check-circle-fill"></i> View users</span><span><i class="bi bi-check-circle-fill"></i> Review activity</span></div>
+          <a class="btn btn-admin-primary" href="{{ url_for('admin_users') }}">Manage users <i class="bi bi-arrow-right ms-2"></i></a>
+        </section>
+      </div>
+
+      <div class="col-lg-6">
+        <section class="admin-feature-card">
+          <div class="admin-feature-heading"><span class="admin-feature-icon"><i class="bi bi-shield-check"></i></span><h2>Verify food donations</h2><span class="admin-count-badge">{{ summary.pending_donations }} pending</span></div>
+          <p>Check new food listings before approving them for the community.</p>
+          {% for item in recent_donations %}
+            <div class="admin-review-row">
+              {% if item.image_filename %}<img src="{{ url_for('uploaded_file', filename=item.image_filename) }}" alt="Photo of {{ item.food_name }}">
+              {% else %}<span class="admin-review-placeholder"><i class="bi bi-basket2"></i></span>{% endif %}
+              <div><strong>{{ item.food_name }}</strong><small>{{ item.full_name }} · {{ item.pickup_location }}</small></div>
+            </div>
+          {% else %}
+            <div class="admin-inline-empty"><i class="bi bi-check-circle"></i><span>No donations are waiting for review.</span></div>
+          {% endfor %}
+          <a class="btn btn-admin-primary" href="{{ url_for('admin_donations') }}">Review donations <i class="bi bi-arrow-right ms-2"></i></a>
+        </section>
+      </div>
+
+      <div class="col-lg-6">
+        <section class="admin-feature-card">
+          <div class="admin-feature-heading"><span class="admin-feature-icon"><i class="bi bi-clipboard2-check"></i></span><h2>Monitor food requests</h2><span class="admin-count-badge">{{ summary.pending }} pending</span></div>
+          <p>Track requests submitted by people in your community.</p>
+          <div class="admin-request-summary"><div><strong>{{ summary.requests }}</strong><span>All requests</span></div><div><strong>{{ summary.pending }}</strong><span>Awaiting review</span></div></div>
+          <div class="admin-activity-list">
+            {% for item in recent[:3] %}
+              <div class="admin-activity-row"><span><strong>{{ item.full_name }}</strong><small>{{ item.food_name }} · {{ item.created_at[:10] }}</small></span><span class="status-pill status-{{ item.status|lower }}">{{ item.status }}</span></div>
+            {% else %}
+              <div class="admin-inline-empty"><i class="bi bi-inbox"></i><span>No food requests yet.</span></div>
+            {% endfor %}
+          </div>
+          <a class="btn btn-admin-primary" href="{{ url_for('admin_requests') }}">View requests <i class="bi bi-arrow-right ms-2"></i></a>
+        </section>
+      </div>
+
+      <div class="col-lg-6">
+        <section class="admin-feature-card">
+          <div class="admin-feature-heading"><span class="admin-feature-icon"><i class="bi bi-truck"></i></span><h2>Delivery &amp; distribution</h2></div>
+          <p>Follow approved requests through delivery and completion.</p>
+          <div class="admin-activity-list">
+            {% for item in recent_distributions %}
+              <div class="admin-activity-row"><span><strong>{{ item.food_name }} · {{ item.full_name }}</strong><small>{{ item.delivery_address }}</small></span><span class="status-pill status-{{ item.status|lower }}">{{ item.status }}</span></div>
+            {% else %}
+              <div class="admin-inline-empty"><i class="bi bi-truck"></i><span>No distributions to track yet.</span></div>
+            {% endfor %}
+          </div>
+          <a class="btn btn-admin-primary" href="{{ url_for('admin_distributions') }}">Update delivery status <i class="bi bi-arrow-right ms-2"></i></a>
+        </section>
+      </div>
+    </div>
+
+    <section class="admin-report-banner">
+      <div class="admin-report-mark"><i class="bi bi-bar-chart-line-fill"></i></div>
+      <div><span class="eyebrow">COMMUNITY IMPACT</span><h2>Donation and distribution reports</h2><p>Review activity and track how food is moving through the community.</p></div>
+      <a class="btn btn-admin-primary" href="{{ url_for('admin_reports') }}">Generate reports <i class="bi bi-arrow-right ms-2"></i></a>
+    </section>
+  </main>
+</div>
+{% endblock %}

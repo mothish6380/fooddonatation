@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Distribution management{% endblock %}
+{% block content %}
+<div class="portal-layout container">
+  {% include "sidebar.html" %}
+  <main class="portal-main">
+    <div class="page-title-row">
+      <div>
+        <span class="eyebrow">FROM APPROVAL TO DELIVERY</span>
+        <h1>Distributions.</h1>
+        <p>Track approved requests and confirm when food reaches its destination.</p>
+      </div>
+    </div>
+    <section class="panel-card">
+      {% if rows %}
+        <div class="table-responsive">
+          <table class="table portal-table align-middle">
+            <thead>
+              <tr>
+                <th>Recipient</th>
+                <th>Food</th>
+                <th>Quantity</th>
+                <th>People / required date</th>
+                <th>Delivery address</th>
+                <th>Contact</th>
+                <th>Scheduled</th>
+                <th>Status</th>
+                <th>Proof photo</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in rows %}
+                <tr>
+                  <td><strong>{{ item.full_name }}</strong></td>
+                  <td>{{ item.food_name }}</td>
+                  <td>{{ "{:g}".format(item.quantity) }} {{ item.unit }}</td>
+                  <td>{{ item.people_count }} people<small>{{ item.required_date or 'Date not specified' }}</small></td>
+                  <td>{{ item.delivery_address }}</td>
+                  <td>{{ item.contact_number }}</td>
+                  <td>{{ item.scheduled_at[:10] }}</td>
+                  <td><span class="status-pill status-{{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></td>
+                  <td>
+                    {% if item.proof_image_filename %}
+                      <a href="{{ url_for('uploaded_file', filename=item.proof_image_filename) }}" target="_blank" rel="noopener noreferrer">
+                        <img class="donation-photo" src="{{ url_for('uploaded_file', filename=item.proof_image_filename) }}" alt="Distribution proof for {{ item.food_name }}">
+                      </a>
+                    {% else %}
+                      <span class="muted-text">—</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    {% if item.status == 'Scheduled' %}
+                      <form method="post" action="{{ url_for('collect_distribution', distribution_id=item.id) }}">
+                        <button class="btn btn-brand btn-sm" type="submit">Mark collected</button>
+                      </form>
+                    {% elif item.status == 'Collected' %}
+                      <form class="distribution-proof-form" method="post" enctype="multipart/form-data" action="{{ url_for('complete_distribution', distribution_id=item.id) }}">
+                        <label class="form-label" for="distribution-photo-{{ item.id }}">Distribution photo <span class="optional-label">optional</span></label>
+                        <input class="form-control" id="distribution-photo-{{ item.id }}" name="proof_image" type="file" accept="image/*" capture="environment">
+                        <small class="distribution-proof-hint">Take a photo or choose one to share with the donor (max 5 MB).</small>
+                        <button class="btn btn-brand btn-sm" type="submit">Mark distributed</button>
+                      </form>
+                    {% else %}
+                      <span class="muted-text">{{ item.completed_at[:10] if item.completed_at else 'Distributed' }}</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <i class="bi bi-truck"></i>
+          <h3>No distributions in progress</h3>
+          <p>Approved food requests will appear here.</p>
+        </div>
+      {% endif %}
+    </section>
+  </main>
+</div>
+{% endblock %}

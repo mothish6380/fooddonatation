@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Community notifications{% endblock %}
+{% block content %}
+<div class="portal-layout container">{% include "sidebar.html" %}<main class="portal-main">
+  <div class="page-title-row"><div><span class="eyebrow">COMMUNITY ACTIVITY</span><h1>Notifications.</h1><p>Recent updates sent to community members.</p></div></div>
+  <section class="panel-card">{% if rows %}<div class="notification-list">{% for item in rows %}<div class="notification-row"><span class="notification-icon"><i class="bi bi-person-heart"></i></span><div><p><strong>{{ item.full_name }}</strong> · {{ item.message }}</p><small>{{ item.created_at }} · {{ item.email }}</small></div></div>{% endfor %}</div>{% else %}<div class="empty-state"><i class="bi bi-bell"></i><h3>No notifications yet</h3></div>{% endif %}</section>
+</main></div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Get in touch{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">WE'RE HERE TO HELP</span><h1>Let's talk, <span>neighbor.</span></h1><p>Questions, ideas, or just want to say hello? We'd love to hear from you.</p></div></section>
+<section class="section-space"><div class="container"><div class="row g-5 justify-content-center"><div class="col-lg-5">
+  <div class="contact-info"><div class="contact-icon"><i class="bi bi-geo-alt"></i></div><div><h3>Come say hello</h3><p>Coimbatore, Tamil Nadu, India</p></div></div>
+  <div class="contact-info"><div class="contact-icon"><i class="bi bi-envelope"></i></div><div><h3>Send us a note</h3><p>hello@shareameal.org</p></div></div>
+  <div class="contact-info"><div class="contact-icon"><i class="bi bi-telephone"></i></div><div><h3>Give us a call</h3><p>+91 98765 43210</p></div></div>
+</div><div class="col-lg-6"><form class="form-card" method="post"><h2>Drop us a line</h2><p>We usually get back within one working day.</p>
+  <label class="form-label" for="name">Your name</label><input class="form-control mb-3" id="name" name="name" required>
+  <label class="form-label" for="email">Email address</label><input class="form-control mb-3" id="email" name="email" type="email" required>
+  <label class="form-label" for="message">How can we help?</label><textarea class="form-control mb-4" id="message" name="message" rows="4" required></textarea>
+  <button class="btn btn-brand w-100" type="submit">Send message <i class="bi bi-arrow-right ms-2"></i></button>
+</form></div></div></div></section>
+{% endblock %}
